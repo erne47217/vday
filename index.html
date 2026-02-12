@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>hola isa · pastel pixel valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            image-rendering: -moz-crisp-edges;
+        }
+
+        body {
+            background: #fbe9f0;
+            background-image: repeating-linear-gradient(45deg, #ffdee6 0px, #ffdee6 6px, #ffeef2 6px, #ffeef2 12px);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            font-family: 'Courier New', Courier, 'VT323', 'Press Start 2P', monospace;
+            font-weight: bold;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .pixel-wrapper {
+            max-width: 700px;
+            width: 100%;
+            background: #ffe9df;
+            border: 6px solid #c9b2c0;
+            box-shadow: 12px 12px 0 #d3b5c0, 12px 12px 0 6px #b2a1a5;
+            padding: 24px 18px 36px;
+            position: relative;
+            image-rendering: pixelated;
+            border-radius: 0px;
+            z-index: 10;
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.2s step-end;
+            width: 100%;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* ---------- ESCENA 1 ---------- */
+        #scene1 {
+            text-align: center;
+            padding: 20px 8px;
+        }
+
+        .hola-isa-pastel {
+            font-family: 'Courier New', Courier, 'Press Start 2P', monospace;
+            font-size: 3.2rem;
+            color: #fff9f2;
+            background: #d9b8c4;
+            display: inline-block;
+            padding: 20px 20px 12px;
+            border: 6px solid #b7a1b0;
+            box-shadow: 10px 10px 0 #dbbcc9, 10px 10px 0 4px #a48e98;
+            text-shadow: 5px 5px 0 #a48494;
+            letter-spacing: 6px;
+            margin-bottom: 30px;
+        }
+
+        .pastel-heart-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 25px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .pastel-heart {
+            font-size: 3.2rem;
+            filter: drop-shadow(4px 4px 0 #f1b6c2);
+        }
+
+        .btn-pastel {
+            background: #ffe1b9;
+            border: 6px solid #c0a3a3;
+            color: #4e4343;
+            font-family: 'Courier New', Courier, 'Press Start 2P', monospace;
+            font-size: 1.5rem;
+            padding: 16px 20px;
+            text-transform: uppercase;
+            box-shadow: 8px 8px 0 #d6a5a5, 8px 8px 0 4px #9e8686;
+            cursor: pointer;
+            width: 100%;
+            max-width: 360px;
+            margin: 20px auto 0;
+            transition: all 0.05s step-start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-radius: 0px;
+        }
+
+        .btn-pastel:active {
+            transform: translate(8px, 8px);
+            box-shadow: 2px 2px 0 #d6a5a5, 2px 2px 0 4px #9e8686;
+        }
+
+        /* ---------- ESCENA 2 : PUZZLE 9 PIEZAS ---------- */
+        #scene2 {
+            padding: 8px 4px;
+        }
+
+        .pixel-title-pastel {
+            font-size: 1.9rem;
+            font-family: 'Courier New', Courier, 'Press Start 2P', monospace;
+            background: #edcbd1;
+            color: #544651;
+            padding: 14px 8px;
+            border: 6px solid #cfa5b4;
+            outline: 4px solid #e1b6c2;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 3px;
+            box-shadow: 6px 6px 0 #d8adb6;
+        }
+
+        .pixel-grid-pastel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            aspect-ratio: 1/1;
+            max-width: 400px;
+            margin: 0 auto 25px;
+            border: 6px solid #cfa5b4;
+            background: #efd0d6;
+            padding: 10px;
+            image-rendering: pixelated;
+            box-shadow: 10px 10px 0 #d3aeb7;
+        }
+
+        .pixel-piece-pastel {
+            background: #ffe7e9;
+            border: 5px solid #ffeef0;
+            outline: 2px solid #cfa5b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: inset 0 0 0 2px #f5ced3, 4px 4px 0 #d8adb6;
+            position: relative;
+        }
+
+        .pixel-piece-pastel img {
+            width: 300%;
+            height: 300%;
+            max-width: none;
+            object-fit: cover;
+            display: block;
+            image-rendering: pixelated;
+            border: none;
+            position: absolute;
+        }
+
+        .pixel-piece-pastel:nth-child(1) img { left: 0%; top: 0%; }
+        .pixel-piece-pastel:nth-child(2) img { left: -100%; top: 0%; }
+        .pixel-piece-pastel:nth-child(3) img { left: -200%; top: 0%; }
+        .pixel-piece-pastel:nth-child(4) img { left: 0%; top: -100%; }
+        .pixel-piece-pastel:nth-child(5) img { left: -100%; top: -100%; }
+        .pixel-piece-pastel:nth-child(6) img { left: -200%; top: -100%; }
+        .pixel-piece-pastel:nth-child(7) img { left: 0%; top: -200%; }
+        .pixel-piece-pastel:nth-child(8) img { left: -100%; top: -200%; }
+        .pixel-piece-pastel:nth-child(9) img { left: -200%; top: -200%; }
+
+        .pixel-piece-pastel {
+            opacity: 0;
+            transform: scale(0.3) rotate(-5deg);
+            animation: pastelSettle 0.4s step-end forwards;
+        }
+
+        .pixel-piece-pastel:nth-child(1) { animation-delay: 0.1s; }
+        .pixel-piece-pastel:nth-child(2) { animation-delay: 0.18s; }
+        .pixel-piece-pastel:nth-child(3) { animation-delay: 0.26s; }
+        .pixel-piece-pastel:nth-child(4) { animation-delay: 0.34s; }
+        .pixel-piece-pastel:nth-child(5) { animation-delay: 0.42s; }
+        .pixel-piece-pastel:nth-child(6) { animation-delay: 0.50s; }
+        .pixel-piece-pastel:nth-child(7) { animation-delay: 0.58s; }
+        .pixel-piece-pastel:nth-child(8) { animation-delay: 0.66s; }
+        .pixel-piece-pastel:nth-child(9) { animation-delay: 0.74s; }
+
+        @keyframes pastelSettle {
+            0% { opacity: 0; transform: scale(0.2) rotate(-8deg); }
+            60% { opacity: 0.8; transform: scale(1.02) rotate(1deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* ---------- ESCENA 3 : PREGUNTA + BOTONES HUIDIZOS ---------- */
+        #scene3 {
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .question-pastel {
+            font-size: 2.2rem;
+            font-family: 'Courier New', Courier, 'Press Start 2P', monospace;
+            background: #ffd9de;
+            color: #4f424a;
+            padding: 22px 12px;
+            border: 6px solid #ceb2b9;
+            box-shadow: 8px 8px 0 #d8b7c0, 8px 8px 0 4px #a88f96;
+            text-shadow: 3px 3px 0 #efc7cb;
+            margin-bottom: 35px;
+            word-break: break-word;
+        }
+
+        .button-pair-pastel {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 30px 0 30px;
+            position: relative;
+        }
+
+        .btn-pastel-yes, .btn-pastel-no {
+            font-family: 'Courier New', Courier, 'Press Start 2P', monospace;
+            font-size: 2rem;
+            padding: 18px 32px;
+            border: 6px solid #b2a1a1;
+            text-transform: uppercase;
+            box-shadow: 8px 8px 0 #b8a3a3, 8px 8px 0 4px #8b7979;
+            cursor: pointer;
+            transition: transform 0.12s steps(8);
+            background: #e6c3a0;
+            color: #51484a;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 0px;
+            position: relative;
+            letter-spacing: 3px;
+        }
+
+        .btn-pastel-yes {
+            background: #c7e9c0;
+            box-shadow: 8px 8px 0 #aac0b0, 8px 8px 0 4px #79997a;
+            color: #364135;
+        }
+
+        .btn-pastel-no {
+            background: #ffc8c8;
+            box-shadow: 8px 8px 0 #d6a5a5, 8px 8px 0 4px #a07979;
+            color: #563d3d;
+            transition: transform 0.1s steps(6);
+        }
+
+        .final-message-pastel {
+            margin-top: 40px;
+            background: #fcf0c7;
+            border: 8px double #c9b6c0;
+            padding: 28px 16px;
+            font-family: 'Courier New', Courier, 'Press Start 2P', monospace;
+            font-size: 1.7rem;
+            line-height: 1.5;
+            color: #5b4e53;
+            border-style: solid;
+            border-width: 6px 6px 10px 6px;
+            box-shadow: 10px 10px 0 #d8c1c1, 10px 10px 0 4px #b09898;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            image-rendering: pixelated;
+        }
+
+        .pixel-rose-pastel {
+            font-size: 4rem;
+            filter: drop-shadow(6px 8px 0 #f5bec3);
+            display: inline-block;
+            animation: pastelRoseWobble 0.5s infinite steps(6);
+        }
+
+        @keyframes pastelRoseWobble {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.08); }
+            50% { transform: rotate(-5deg) scale(1.08); }
+            75% { transform: rotate(3deg) scale(1.04); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .flores-pastel {
+            background: #ad9eb3;
+            color: #fffde7;
+            padding: 16px 12px;
+            border: 6px solid #e1cad0;
+            outline: 4px solid #d1b2b2;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+        }
+
+        /* ---------- CONFETI PIXEL 8-BIT ---------- */
+        .confetti-pixel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .pixel-confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FFB3C6;
+            border: 2px solid #FF69B4;
+            box-shadow: 2px 2px 0 #8B3A5A, 2px 2px 0 1px #4A1E2C;
+            image-rendering: pixelated;
+            opacity: 0;
+            animation: pixelConfettiFall 0.8s steps(8) forwards;
+        }
+
+        .pixel-confetti:nth-child(odd) {
+            background: #FFD966;
+            border-color: #FFB347;
+            box-shadow: 2px 2px 0 #B36B3F, 2px 2px 0 1px #5A351F;
+        }
+
+        .pixel-confetti:nth-child(3n) {
+            background: #A7E0E0;
+            border-color: #5F9EA0;
+            box-shadow: 2px 2px 0 #2F6A6A, 2px 2px 0 1px #173535;
+        }
+
+        .pixel-confetti:nth-child(4n+2) {
+            background: #E6B8D7;
+            border-color: #C7548F;
+            box-shadow: 2px 2px 0 #7A3B5E, 2px 2px 0 1px #3D1D2F;
+        }
+
+        .pixel-confetti:nth-child(5n+3) {
+            background: #B0E57C;
+            border-color: #6B8E23;
+            box-shadow: 2px 2px 0 #3A5A1A, 2px 2px 0 1px #1D2D0D;
+        }
+
+        @keyframes pixelConfettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-20vh) rotate(0deg) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(120vh) rotate(180deg) scale(1.2);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .hola-isa-pastel { font-size: 2.2rem; }
+            .pixel-text { font-size: 1.4rem; }
+            .btn-pastel { font-size: 1.2rem; padding: 14px 10px; }
+            .btn-pastel-yes, .btn-pastel-no { font-size: 1.6rem; padding: 14px 18px; }
+            .question-pastel { font-size: 1.6rem; }
+            .final-message-pastel { font-size: 1.3rem; }
+            .pixel-confetti { width: 8px; height: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-wrapper">
+        <!-- ESCENA 1 : HOLA ISA -->
+        <div id="scene1" class="screen active">
+            <div class="hola-isa-pastel">
+                HOLA ISA :D
+            </div>
+            <div class="pastel-heart-row">
+                <span class="pastel-heart">❤️</span>
+                <span class="pastel-heart">❤️</span>
+                <span class="pastel-heart">❤️</span>
+                <span class="pastel-heart">❤️</span>
+                <span class="pastel-heart">❤️</span>
+                <span class="pastel-heart">❤️</span>
+            </div>
+            <div style="font-family: 'Courier New', monospace; font-size: 1.4rem; background: #dcc2c2; color: #5a4b4b; padding: 12px; border: 6px solid #c3a3a3; margin: 20px 0;">
+                🌷 PRESIONA EL BOTÓN 🌷
+            </div>
+            <button id="transitionBtn" class="btn-pastel">
+                <span>🌸</span> CONTINUAR <span>🌸</span>
+            </button>
+        </div>
+
+        <!-- ESCENA 2 : PUZZLE CON FOTO DE ISA Y SU PAREJA -->
+        <div id="scene2" class="screen">
+            <div class="pixel-title-pastel">
+                🎀 FOTITOSsss 🎀
+            </div>
+            
+            <div class="pixel-grid-pastel">
+                <!-- FOTO DE AMBOS - URL ACTUALIZADA -->
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 1"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 2"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 3"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 4"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 5"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 6"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 7"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 8"></div>
+                <div class="pixel-piece-pastel"><img src="https://i.imgur.com/rGixlbm.jpeg" alt="nosotros 9"></div>
+            </div>
+            
+            <p style="font-family: 'Courier New', monospace; background: #d5c0c0; color: #4d3d3d; padding: 12px; border: 6px solid #c7a3a3; text-align: center; font-size: 1.3rem;">
+                <span>🍰 TÚ + YO :D 🍰</span>
+            </p>
+            <button id="toScene3Btn" class="btn-pastel" style="background: #c7d6e5;">
+                <span>🍬</span> CONTINUAR <span>🍬</span>
+            </button>
+        </div>
+
+        <!-- ESCENA 3 : PREGUNTA + BOTÓN NO FUGITIVO -->
+        <div id="scene3" class="screen">
+            <div class="question-pastel">
+                ¿QUIERES SER MI VALENTINE?
+            </div>
+
+            <div class="button-pair-pastel" id="buttonPairPastel">
+                <button id="yesBtnPastel" class="btn-pastel-yes">
+                    <span>🍓</span> SÍ
+                </button>
+                <button id="noBtnPastel" class="btn-pastel-no">
+                    <span>🍂</span> NO
+                </button>
+            </div>
+
+            <div id="finalMessagePastel" style="display: none;" class="final-message-pastel">
+                <span class="flores-pastel">✨ TE LLEVARE FLORES CUANDO VUELVA ✨</span>
+                <span class="pixel-rose-pastel">🌷🌹🌷</span>
+                <span style="background: #c9b2bf; color: #fffbea; padding: 12px; border: 4px solid #dbb6c2; font-size: 1.3rem;">Te Quierooooo MuchoOOooo!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PARA CONFETI PIXEL -->
+    <div id="confettiContainer" class="confetti-pixel" style="display: none;"></div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            const scene1 = document.getElementById('scene1');
+            const scene2 = document.getElementById('scene2');
+            const scene3 = document.getElementById('scene3');
+            const transitionBtn = document.getElementById('transitionBtn');
+            const toScene3Btn = document.getElementById('toScene3Btn');
+
+            const yesBtn = document.getElementById('yesBtnPastel');
+            const noBtn = document.getElementById('noBtnPastel');
+            const finalMsg = document.getElementById('finalMessagePastel');
+            const buttonPair = document.getElementById('buttonPairPastel');
+            const confettiContainer = document.getElementById('confettiContainer');
+
+            function activateScreen(screen) {
+                scene1.classList.remove('active');
+                scene2.classList.remove('active');
+                scene3.classList.remove('active');
+                screen.classList.add('active');
+
+                if (screen === scene3) {
+                    if (noBtn) {
+                        noBtn.style.transform = 'translate(0px, 0px)';
+                        noBtn.style.position = 'relative';
+                    }
+                    if (finalMsg) finalMsg.style.display = 'none';
+                    if (buttonPair) buttonPair.style.display = 'flex';
+                    confettiContainer.style.display = 'none';
+                    confettiContainer.innerHTML = '';
+                }
+            }
+
+            transitionBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                activateScreen(scene2);
+            });
+
+            toScene3Btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                activateScreen(scene3);
+            });
+
+            // Botón NO huye del cursor
+            if (noBtn) {
+                noBtn.addEventListener('mouseenter', function(ev) {
+                    if (finalMsg.style.display !== 'flex' && finalMsg.style.display !== 'block') {
+                        const moveX = (Math.random() * 280 - 140);
+                        const moveY = (Math.random() * 280 - 140);
+                        noBtn.style.transition = 'transform 0.1s steps(8)';
+                        noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                        noBtn.style.position = 'relative';
+                        noBtn.style.zIndex = '60';
+                    }
+                });
+
+                noBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (finalMsg.style.display !== 'flex') {
+                        const moveX = (Math.random() * 220 - 110);
+                        const moveY = (Math.random() * 220 - 110);
+                        noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                    }
+                });
+            }
+
+            // 🎉 FUNCIÓN PARA CREAR CONFETI PIXEL 8-BIT 🎉
+            function createPixelConfetti() {
+                confettiContainer.style.display = 'block';
+                confettiContainer.innerHTML = '';
+                
+                const colors = ['#FFB3C6', '#FFD966', '#A7E0E0', '#E6B8D7', '#B0E57C'];
+                const borderColors = ['#FF69B4', '#FFB347', '#5F9EA0', '#C7548F', '#6B8E23'];
+                
+                // Crear 45 piezas de confeti pixel (estilo 8-bit)
+                for (let i = 0; i < 45; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'pixel-confetti';
+                    
+                    // Posición horizontal aleatoria
+                    const left = Math.random() * 100;
+                    
+                    // Retraso aleatorio para que caigan en diferentes momentos
+                    const delay = Math.random() * 0.5;
+                    
+                    // Rotación inicial aleatoria
+                    const rotation = Math.floor(Math.random() * 360);
+                    
+                    // Tamaño ligeramente variable (pixelado)
+                    const size = Math.floor(Math.random() * 6) + 8;
+                    
+                    confetti.style.left = left + '%';
+                    confetti.style.animationDelay = delay + 's';
+                    confetti.style.transform = `rotate(${rotation}deg)`;
+                    confetti.style.width = size + 'px';
+                    confetti.style.height = size + 'px';
+                    
+                    // Variación de colores
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    confetti.style.background = colors[colorIndex];
+                    confetti.style.borderColor = borderColors[colorIndex];
+                    
+                    confettiContainer.appendChild(confetti);
+                }
+                
+                // Limpiar confeti después de 3 segundos
+                setTimeout(() => {
+                    if (confettiContainer) {
+                        confettiContainer.style.display = 'none';
+                        confettiContainer.innerHTML = '';
+                    }
+                }, 2800);
+            }
+
+            // Botón SÍ: muestra mensaje final + CONFETI PIXEL
+            yesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                buttonPair.style.display = 'none';
+                finalMsg.style.display = 'flex';
+                if (noBtn) {
+                    noBtn.style.transform = 'translate(0px, 0px)';
+                }
+                
+                // 🎊 EXPLOTA EL CONFETI PIXEL 8-BIT 🎊
+                createPixelConfetti();
+            });
+        })();
+    </script>
+</body>
+</html>
